@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rowpact-core",
+    "crates/rowpact-cli",
+    "crates/rowpact-wasm",
+    "crates/rowpact-py",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Local-first Data Contract Studio and native Python gatekeeper in Rust"
+keywords = ["data-quality", "data-contracts", "csv", "parquet", "wasm"]
+categories = ["command-line-utilities", "development-tools", "wasm"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+
+[workspace.dependencies]
+rowpact-core = { path = "crates/rowpact-core" }
+csv = "1.4"
+regex = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+thiserror = "2.0"
+criterion = "0.8"

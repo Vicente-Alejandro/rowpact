@@ -1,0 +1,17 @@
+[package]
+name = "rowpact-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command-line interface for rowpact data-contract validation and profiling"
+
+[[bin]]
+name = "rowpact"
+path = "src/main.rs"
+
+[dependencies]
+rowpact-core.workspace = true
+
+[lints]
+workspace = true

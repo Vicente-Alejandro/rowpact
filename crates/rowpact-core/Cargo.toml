@@ -1,0 +1,25 @@
+[package]
+name = "rowpact-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Streaming data-contract validation, profiling, and PII detection core for rowpact"
+
+[lints]
+workspace = true
+
+[dependencies]
+csv.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "streaming_bench"
+harness = false

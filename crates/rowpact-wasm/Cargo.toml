@@ -1,0 +1,16 @@
+[package]
+name = "rowpact-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WebAssembly bindings exposing rowpact-core to browser Web Workers"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rowpact-core.workspace = true
+
+[lints]
+workspace = true
