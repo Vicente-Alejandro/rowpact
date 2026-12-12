@@ -60,7 +60,7 @@ const TYPE_DATE: u8 = 1 << 4;
 const TYPE_TIMESTAMP: u8 = 1 << 5;
 const TYPE_ALL: u8 = TYPE_I64 | TYPE_F64 | TYPE_BOOL | TYPE_UUID | TYPE_DATE | TYPE_TIMESTAMP;
 
-struct ColumnInferrer {
+pub(crate) struct ColumnInferrer {
     name: String,
     total_count: u64,
     null_count: u64,
@@ -75,7 +75,7 @@ struct ColumnInferrer {
 }
 
 impl ColumnInferrer {
-    fn new(name: String, max_unique_keys: usize) -> Self {
+    pub(crate) fn new(name: String, max_unique_keys: usize) -> Self {
         Self {
             name,
             total_count: 0,
@@ -99,13 +99,13 @@ impl ColumnInferrer {
         self.type_mask &= !flag;
     }
 
-    fn observe_null(&mut self) {
+    pub(crate) fn observe_null(&mut self) {
         self.total_count += 1;
         self.null_count += 1;
     }
 
     #[allow(clippy::cast_precision_loss)]
-    fn observe_text(&mut self, raw_text: &str, max_enum_cardinality: usize) {
+    pub(crate) fn observe_text(&mut self, raw_text: &str, max_enum_cardinality: usize) {
         let text = raw_text.trim();
         if text.is_empty() {
             self.observe_null();
@@ -383,7 +383,7 @@ pub fn infer_jsonl_reader<R: Read>(
     )
 }
 
-fn build_inference_result(
+pub(crate) fn build_inference_result(
     dataset: String,
     columns: Vec<ColumnInferrer>,
     rows_scanned: u64,

@@ -38,6 +38,10 @@ pub enum RowpactError {
     /// Input dataset contained no header row or could not be inferred.
     #[error("empty dataset: {0}")]
     EmptyDataset(String),
+
+    /// Parquet metadata or streaming row-group decoding failure.
+    #[error("Parquet streaming error: {0}")]
+    Parquet(String),
 }
 
 /// Convenience result alias for `rowpact-core`.

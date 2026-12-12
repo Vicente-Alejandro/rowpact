@@ -1,5 +1,7 @@
 //! Core streaming validation, profiling, and data-contract inference engine for `rowpact`.
 
+#![forbid(unsafe_code)]
+
 pub mod contract;
 pub mod error;
 pub mod infer;
@@ -12,8 +14,11 @@ pub mod validator;
 pub use contract::{ColumnRule, DataContract, DataType, PiiKind, ValidationConfig};
 pub use error::{Result, RowpactError};
 pub use infer::{InferConfig, InferenceResult, infer_csv_reader, infer_jsonl_reader};
+pub use reader::chunked::{CsvChunkValidator, JsonlChunkValidator};
 pub use reader::csv_stream::validate_csv_reader;
 pub use reader::jsonl_stream::validate_jsonl_reader;
+#[cfg(feature = "parquet")]
+pub use reader::parquet_stream::{infer_parquet_reader, validate_parquet_reader};
 pub use report::{ColumnProfile, RuleKind, ValidationReport, ViolationSample};
 
 /// Version of the `rowpact` data contract specification supported by this engine.

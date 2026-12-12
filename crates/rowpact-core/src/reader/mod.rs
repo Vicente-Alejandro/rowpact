@@ -1,7 +1,10 @@
 //! Streaming format readers for bounded-memory validation.
 
+pub mod chunked;
 pub mod csv_stream;
 pub mod jsonl_stream;
+#[cfg(feature = "parquet")]
+pub mod parquet_stream;
 
 use std::io::{self, Read};
 
