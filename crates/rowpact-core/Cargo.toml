@@ -9,8 +9,16 @@ description = "Streaming data-contract validation, profiling, and PII detection 
 [lints]
 workspace = true
 
+[features]
+default = []
+parquet = ["dep:parquet", "dep:arrow-array", "dep:arrow-cast", "dep:arrow-schema"]
+
 [dependencies]
+arrow-array = { workspace = true, optional = true }
+arrow-cast = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
 csv.workspace = true
+parquet = { workspace = true, optional = true }
 regex.workspace = true
 serde.workspace = true
 serde_json.workspace = true

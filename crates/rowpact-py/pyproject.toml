@@ -10,5 +10,9 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["data-quality", "data-contracts", "csv", "parquet", "rust", "pyo3"]
 
+[project.urls]
+Repository = "https://github.com/Vicente-Alejandro/rowpact"
+
 [tool.maturin]
 module-name = "rowpact"
+features = ["python"]

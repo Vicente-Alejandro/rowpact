@@ -10,8 +10,14 @@ description = "Native Python extension bindings for rowpact powered by PyO3"
 name = "rowpact"
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = []
+python = ["dep:pyo3", "pyo3/abi3-py310", "pyo3/extension-module"]
+
 [dependencies]
-rowpact-core.workspace = true
+pyo3 = { workspace = true, optional = true }
+rowpact-core = { workspace = true, features = ["parquet"] }
+serde_json.workspace = true
 
 [lints]
 workspace = true

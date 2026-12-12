@@ -11,7 +11,9 @@ name = "rowpact"
 path = "src/main.rs"
 
 [dependencies]
-rowpact-core.workspace = true
+clap.workspace = true
+rowpact-core = { workspace = true, features = ["parquet"] }
+serde_json.workspace = true
 
 [lints]
 workspace = true
