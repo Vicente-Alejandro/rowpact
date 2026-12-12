@@ -19,10 +19,10 @@
 - [x] Add `criterion` micro-benchmarks and memory-bound integration tests
 
 ## v0.3 — Multi-Target Bindings & Parquet Support (Days 8–14)
-- [ ] Implement `rowpact-cli` (`check`, `infer`, `bench` commands with CI exit codes)
-- [ ] Implement `rowpact-py` via `PyO3` + `maturin` (`validate()`, `infer()`, structured Python report objects, zero Pandas dependency)
-- [ ] Implement `rowpact-wasm` via `wasm-bindgen` with incremental chunked streaming API for Web Workers
-- [ ] Add `Parquet` format reader (metadata schema verification + streaming row-group validation via `arrow-rs`/`parquet`)
+- [x] Implement `rowpact-cli` (`check`, `infer`, `bench` commands with CI exit codes)
+- [x] Implement `rowpact-py` via `PyO3` + `maturin` (`validate()`, `infer()`, structured Python report objects, zero Pandas dependency)
+- [x] Implement `rowpact-wasm` via `wasm-bindgen` with incremental chunked streaming API for Web Workers
+- [x] Add `Parquet` format reader (metadata schema verification + streaming row-group validation via `arrow-rs`/`parquet`)
 
 ## v0.4 — Browser Studio & Hostinger Benchmark Lab (Days 15–21)
 - [ ] Build Vercel Browser Studio (React/TypeScript + Web Worker + `File.slice()` chunking, 100% local-first)
