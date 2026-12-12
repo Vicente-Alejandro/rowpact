@@ -1,0 +1,39 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# WebAssembly build outputs
+pkg/
+wasm-pack.log
+
+# Python / PyO3 / Maturin artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.whl
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node / Vercel frontend artifacts
+node_modules/
+.next/
+.vercel/
+.turbo/
+
+# Benchmark outputs and generated datasets
+benchmarks/data/
+*.svg
+!docs/assets/*.svg
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.local
